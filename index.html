@@ -384,6 +384,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gi p{font-size:18px;line-height:1.7;margin:0 0 10px;color:#33475A}
 .gi h2{font-size:20px;margin:14px 0 10px}
 .jump{display:grid;gap:8px}
+.jump button span{display:flex;align-items:center;gap:12px}
+.jump button b{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:16px}
 .jump button{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:16px;min-height:56px;padding:10px 16px;font-weight:800;font-size:17px;text-align:start;color:var(--ink)}
 .jump button:nth-child(1){background:#ECE6EA}.jump button:nth-child(2){background:#E6EAF0}.jump button:nth-child(3){background:#F3EAD6}
 .jump svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg)}
@@ -812,11 +814,10 @@ const openGuide=id=>{
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
   $('#gSave2').querySelector('span').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gToast').textContent='';
   document.querySelectorAll('.guide').forEach(a=>a.classList.toggle('cur',a.id==='g-'+GU[gi].id));$('#gH1').textContent=GU[gi].t;
-  $('#gIntro').innerHTML=GU[gi].id==='concerns'?`<div class="gi"><span class="eb">מדריך להורים</span><h1>לספר לילד על האוטיזם: חששות, דילמות ומה יכול לעזור</h1>
-<p>אוטיזם הוא דרך שונה שבה המוח תופס וחווה את העולם. יש בו חוזקות ויש בו גם קשיים שדורשים תמיכה. הוא חלק מהזהות של הילד, אבל לא כולה.</p>
-<p>ההחלטה לספר לילד היא קודם כול שלכם והצוות החינוכי שותף לדרך. זה טבעי שהיא מעוררת התלבטויות וחששות. בעמודים הבאים תמצאו את החששות הנפוצים שלכם ושל ילדכם ואת הדילמות בעבודה עם הצוות. לצד כל אחד תמצאו רעיונות מעשיים.</p>
-<h2>לאן תרצו להגיע?</h2><div class="jump"><button data-j="0">חששות נפוצים של ההורים<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="1">עבודה משותפת עם הצוות החינוכי<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="2">מה עשוי להרגיש הילד<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>`:'';
-  {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
+  $('#gIntro').innerHTML=GU[gi].id==='concerns'?`<div class="gi"><span class="eb">מדריך להורים</span><h1>חששות, דילמות ומה יכול לעזור</h1>
+<p>ההחלטה לספר לילד היא שלכם. טבעי שהיא מעוררת התלבטויות וחששות.</p>
+<h2>בחרו נושא:</h2><div class="jump"><button data-j="0"><span><b>1</b>החששות שלכם כהורים</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="1"><span><b>2</b>העבודה עם הצוות החינוכי</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="2"><span><b>3</b>מה עשוי להרגיש הילד</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>`:'';
+  {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" >`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
