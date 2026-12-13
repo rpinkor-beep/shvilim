@@ -6,6 +6,20 @@
 <meta name="theme-color" content="#F8F2EA">
 <title>שבילים של אמהות</title>
 <meta name="claude:search" content="אפליקציה רפלקטיבית בעברית לאמהות, עם מסך פתיחה מלא ואיור גן חלומי בשקיעה ובו עשרה אובייקטים לחיצים: מצפן, דלת, פנס, גשר, חוט זהוב, זרע בצנצנת, מראה, חלון, פרחים ושקיעה. לכל בחירה מוצגים שיקוף קצר, משפט מעצים ושאלה למחשבה, עם התאמה לבן או לבת. כולל לשונית מידע ועלונים להורים. עיצוב פסטל רך בסגנון אפליקציה, עם סרגל ניווט תחתון ומעברים עדינים.">
+<meta name="description" content="מסע קטן של התבוננות, חיבור וגילוי לאמהות לילדים על הרצף, עם מידע להורים על גילוי האבחנה. מתי״א יבנה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="שבילים של אמהות">
+<meta property="og:title" content="שבילים של אמהות">
+<meta property="og:description" content="מסע קטן של התבוננות, חיבור וגילוי, ומידע להורים על גילוי האבחנה. מתי״א יבנה.">
+<meta property="og:url" content="https://rpinkor-beep.github.io/shvilim/">
+<meta property="og:image" content="https://rpinkor-beep.github.io/shvilim/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="שבילים של אמהות: גן בשקיעה עם דלת פתוחה ופנס">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700;800&display=swap">
 <style>
@@ -42,7 +56,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .slogo img{height:74px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,250,236,.9))}
 .spanel{position:relative;z-index:2;padding:0 20px calc(26px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin-inline:auto}
 .sp-in>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.sp-in>*:nth-child(2){animation-delay:.08s}.sp-in>*:nth-child(3){animation-delay:.16s}.sp-in>*:nth-child(4){animation-delay:.24s}.sp-in>*:nth-child(5){animation-delay:.32s}.sp-in>*:nth-child(6){animation-delay:.4s}.sp-in>*:nth-child(7){animation-delay:.48s}
+.sp-in>*:nth-child(2){animation-delay:.08s}.sp-in>*:nth-child(3){animation-delay:.16s}.sp-in>*:nth-child(4){animation-delay:.24s}.sp-in>*:nth-child(5){animation-delay:.32s}.sp-in>*:nth-child(6){animation-delay:.4s}.sp-in>*:nth-child(7){animation-delay:.48s}.sp-in>*:nth-child(5){animation-delay:.36s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#8A6424;background:rgba(255,253,250,.85);border:1px solid rgba(185,138,62,.28);border-radius:999px;padding:5px 14px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
@@ -61,6 +75,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cta{width:100%;border:0;border-radius:22px;min-height:62px;background:var(--ink);color:#FFF8EC;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 20px 34px -14px rgba(34,55,74,.7);position:relative;overflow:hidden}
 .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(100%);animation:shine 3.2s ease-in-out infinite 1.2s}
 @keyframes shine{60%,100%{transform:translateX(-100%)}}
+.scred{margin:18px 0 0;text-align:center;font-size:13.5px;line-height:1.5;color:#5F6B74}
+.scred b{color:var(--ink)}
 .doors{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:8px}
 .door{position:relative;overflow:hidden;border:0;border-radius:26px;padding:14px 14px 14px 16px;text-align:start;display:flex;align-items:center;gap:14px;min-height:108px;background:linear-gradient(135deg,#2A4258,#1D3042);color:#FFF8EC;box-shadow:0 24px 40px -20px rgba(34,55,74,.8)}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.12) 50%,transparent 65%);transform:translateX(100%);animation:shine 4s ease-in-out infinite 1.5s;pointer-events:none}
@@ -103,6 +119,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <span class="darr" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
       </button>
     </div>
+    <p class="scred"><b>רותם פינקו</b><br>מומחית תחום אוטיזם ורכזת טכנופדגוגיה, מתי״א&nbsp;יבנה</p>
   </div></div>
 </section>
 
@@ -357,6 +374,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cc li{font-size:18px;line-height:1.6;margin-bottom:4px}
 .pP .cc .q{background:#ECE6EA}.pT .cc .q{background:#E6EAF0}.pC .cc .q{background:#EFE6E9}
 .pC .cc .a{--hc:#F3EAD6}
+.save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:4px 0 6px;border:0;border-radius:18px;min-height:56px;font-weight:800;font-size:17px;background:var(--ink);color:#FFF8EC;box-shadow:0 12px 24px -14px rgba(34,55,74,.7)}
+.toast2{min-height:22px;text-align:center;font-weight:700;color:var(--ink);margin:6px 0 0}
 .zh{margin:6px 0 12px;font-size:15px;color:var(--muted);text-align:center}
 .gimgs img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 14px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
 .orig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:28px;border:1px solid rgba(185,138,62,.35);background:#FFF8EC;border-radius:18px;min-height:56px;font-weight:800}
@@ -489,7 +508,8 @@ article.guide{display:none!important}
       </div>
     </article>
 
-    <p class="zh">אפשר להגדיל באצבעות, או ללחוץ על העלון לתצוגה מלאה.</p><div class="gimgs" id="gImgs"></div>
+    <button class="save press" id="gSave"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span id="gSaveT">שמירת העלון בטלפון</span></button>
+<p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה</p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
     <div class="gnav"><button class="prev press" id="gPrev"></button><button class="press" id="gNext"></button></div>
     <p class="gfoot">צוות אוטיזם · מתי״א יבנה. הפנייה בלשון זכר לשם הנוחות, והתוכן מיועד לבנות ולבנים כאחד.</p>
   </div>
@@ -747,10 +767,15 @@ document.querySelectorAll('.sexSel').forEach(s=>s.addEventListener('click',e=>{c
 setSex(sex);
 
 const GU=[
- {id:'why',t:'למה לספר לילדכם?',s:'גילוי עצמי: חשיבות ומטרות',c:'g1'},
- {id:'process',t:'תהליך הגילוי',s:'מי שותף ואיך זה קורה',c:'g2'},
- {id:'how',t:'איך מספרים לילדכם?',s:'עקרונות לשיח המוגן',c:'g3'},
- {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'ההורים, הצוות והילד',c:'g4'}];
+ {id:'why',t:'למה לספר לילדכם?',s:'גילוי עצמי: חשיבות ומטרות',c:'g1',f:'leaf1.jpg',n:'למה לספר לילדכם - מתיא יבנה.jpg'},
+ {id:'process',t:'תהליך הגילוי',s:'מי שותף ואיך זה קורה',c:'g2',f:'leaf2.jpg',n:'תהליך הגילוי - מתיא יבנה.jpg'},
+ {id:'how',t:'איך מספרים לילדכם?',s:'עקרונות לשיח המוגן',c:'g3',f:'leaf3.jpg',n:'איך מספרים לילדכם - מתיא יבנה.jpg'},
+ {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'ההורים, הצוות והילד',c:'g4',f:'guide.pdf',n:'לספר לילד על האוטיזם - מדריך להורים.pdf'}];
+const saveG=async()=>{const g=GU[gi];const t=$('#gToast');t.textContent='';
+  try{const r=await fetch(g.f);const bl=await r.blob();const file=new File([bl],g.n,{type:bl.type||(g.f.endsWith('.pdf')?'application/pdf':'image/jpeg')});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:g.t});return}
+    const u=URL.createObjectURL(bl);const a=document.createElement('a');a.href=u;a.download=g.n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);t.textContent='העלון נשמר בהורדות.';
+  }catch(e){if(e&&e.name==='AbortError')return;const a=document.createElement('a');a.href=g.f;a.download=g.n;a.target='_blank';document.body.appendChild(a);a.click();a.remove();}};
 const LINK={compass:'why',door:'how',lantern:'how',bridge:'process',thread:'concerns',seed:'process',mirror:'concerns',window:'concerns',flowers:'how',sunset:'concerns'};
 const ARR='<span class="arr"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
 $('#glist').innerHTML=GU.map((g,i)=>`<button class="gcard ${g.c} press" data-g="${g.id}"><span class="gnum">${i+1}</span><span><small>${g.s}</small><b>${g.t}</b></span>${ARR}</button>`).join('');
@@ -764,11 +789,13 @@ const openGuide=id=>{
   $('#gPrev').disabled=!p;$('#gNext').disabled=!n;
   if(p)$('#gPrev').innerHTML=`<small>המדריך הקודם</small>${p.t}`;
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
+  $('#gSaveT').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gSave2').querySelector('span').textContent=$('#gSaveT').textContent;$('#gToast').textContent='';
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
 $('#gBack').onclick=()=>go('info');
+$('#gSave').onclick=saveG;$('#gSave2').onclick=saveG;
 $('#gPrev').onclick=()=>openGuide(GU[gi-1].id);
 $('#gNext').onclick=()=>openGuide(GU[gi+1].id);
 $('#toInfoS').onclick=()=>go('info');
