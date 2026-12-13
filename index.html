@@ -35,17 +35,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 #splash{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .sbg{position:absolute;inset:0;background:#E9C9A0 url(garden.jpg) center 30%/cover;animation:kb 26s ease-in-out infinite alternate}
 @keyframes kb{to{transform:scale(1.12) translateY(-2%)}}
-.sgrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,242,234,0) 22%,rgba(248,242,234,.55) 46%,rgba(248,242,234,.96) 66%,var(--bg) 100%)}
+.sgrad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,242,234,0) 14%,rgba(248,242,234,.7) 32%,rgba(248,242,234,.96) 44%,var(--bg) 56%)}
 .slogo{position:absolute;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:2;background:rgba(255,253,248,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:8px 12px;box-shadow:0 10px 24px -10px rgba(0,0,0,.3)}
 .slogo img{height:62px;width:auto;display:block}
 .spanel{position:relative;z-index:2;padding:0 20px calc(26px + env(safe-area-inset-bottom));max-width:560px;width:100%;margin-inline:auto}
 .sp-in>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 .sp-in>*:nth-child(2){animation-delay:.08s}.sp-in>*:nth-child(3){animation-delay:.16s}.sp-in>*:nth-child(4){animation-delay:.24s}.sp-in>*:nth-child(5){animation-delay:.32s}.sp-in>*:nth-child(6){animation-delay:.4s}.sp-in>*:nth-child(7){animation-delay:.48s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--gold);background:rgba(255,253,250,.85);border:1px solid rgba(185,138,62,.28);border-radius:999px;padding:5px 14px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#8A6424;background:rgba(255,253,250,.85);border:1px solid rgba(185,138,62,.28);border-radius:999px;padding:5px 14px}
 .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 #splash h1{font-size:clamp(46px,12vw,72px);font-weight:900;line-height:.98;margin:12px 0 6px;letter-spacing:-.5px}
-.ssub{font-family:"Frank Ruhl Libre",serif;font-size:21px;color:#6B5A3E;margin:0 0 18px}
+.ssub{font-family:"Frank Ruhl Libre",serif;font-size:21px;font-weight:700;color:#2F4558;margin:0 0 18px}
 .steps{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
 .steps li{display:flex;gap:12px;align-items:center;background:rgba(255,253,250,.88);border:1px solid var(--line);border-radius:18px;padding:10px 12px;font-size:17px;line-height:1.35;font-weight:700}
 .ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--teal)}
@@ -238,6 +238,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reads li{display:flex;gap:14px;align-items:flex-start}
 .reads li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--goldL);box-shadow:0 0 0 4px rgba(239,217,172,.4)}
 .reads b{display:block}
+.rl{display:block;text-decoration:none;color:var(--ink);padding:2px 0}
+.rl span{display:block}
+.rl em{display:inline-block;margin-top:4px;font-style:normal;font-weight:800;font-size:15px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .reads span{color:var(--muted);font-size:15px}
 </style>
 <section id="info" hidden>
@@ -304,6 +307,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cc li{font-size:18px;line-height:1.6;margin-bottom:4px}
 .pP .cc .q{background:#ECE6EA}.pT .cc .q{background:#E6EAF0}.pC .cc .q{background:#EFE6E9}
 .pC .cc .a{--hc:#F3EAD6}
+.zh{margin:6px 0 12px;font-size:15px;color:var(--muted);text-align:center}
+.gimgs img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 14px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
 .orig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:28px;border:1px solid rgba(185,138,62,.35);background:#FFF8EC;border-radius:18px;min-height:56px;font-weight:800}
 .orig svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
@@ -311,6 +316,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gnav button small{display:block;font-size:13px;opacity:.7;font-weight:700}
 .gnav button.prev{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .gnav button[disabled]{visibility:hidden}
+article.guide{display:none!important}
 .gfoot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 </style>
 <section id="guide" hidden>
@@ -433,7 +439,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
     </article>
 
-    <button class="orig press" id="gOrig"><svg viewBox="0 0 24 24"><use href="#i-img"/></svg><span id="gOrigT">לצפייה בעלון המקורי</span></button>
+    <p class="zh">אפשר להגדיל באצבעות, או ללחוץ על העלון לתצוגה מלאה.</p><div class="gimgs" id="gImgs"></div>
     <div class="gnav"><button class="prev press" id="gPrev"></button><button class="press" id="gNext"></button></div>
     <p class="gfoot">צוות אוטיזם · מתי״א יבנה. הפנייה בלשון זכר לשם הנוחות, והתוכן מיועד לבנות ולבנים כאחד.</p>
   </div>
@@ -592,11 +598,12 @@ const O=[
  q:'מה ממלא אותך מחדש? ומתי בפעם האחרונה נתת לזה מקום?'}
 ];
 const READS=[
- ['אל עצמי: כלים יישומיים לצוותים חינוכיים-טיפוליים התומכים בתהליכי ייצוג עצמי וקבלת האבחנה','אגף בכיר לחינוך מיוחד, משרד החינוך, תשפ"ו'],
- ['איך ומתי לספר לילד.ה על האוטיזם?','ד"ר ניצן אלמוג, תמיר גבאי, ד"ר עינת חיה קרן, אורית קסל ואדר רובין גולקרוב'],
- ['אוטיזם, מגדר וגילוי אבחנה אצל ילדות ונשים','ד"ר ניצן אלמוג'],
- ['תהליכי גילוי עצמי וייצוג עצמי של ילדים עם אוטיזם','יעל גוטר ודגנית רותם'],
- ['פרקטיקות לגילוי עצמי וייצוג עצמי של ילדים עם אוטיזם','יעל גוטר ודגנית רותם']
+ ['איך ומתי לספר לילד.ה על האוטיזם?','ד״ר ניצן אלמוג, תמיר גבאי, ד״ר עינת חיה קרן, אורית קסל ואדר רובין גולקרוב','https://wakelet.com/wake/jnAkUHVl346J1YSmqnIdz'],
+ ['אוטיזם, מגדר וגילוי אבחנה אצל ילדות ונשים','ד״ר ניצן אלמוג','https://www.facebook.com/story.php?story_fbid=pfbid028aKTCufd8nLm9GCFnxF1upzwGy91jNJT9WUJGQwoV2XHBL2JEo2652YMy6Xt1mbbl&id=574452359'],
+ ['פרקטיקות לגילוי עצמי וייצוג עצמי של ילדים עם אוטיזם','יעל גוטר ודגנית רותם','https://www.hebpsy.net/articles.asp?id=4888'],
+ ['תהליכי גילוי עצמי וייצוג עצמי של ילדים עם אוטיזם','יעל גוטר ודגנית רותם','https://www.hebpsy.net/articles.asp?id=4762'],
+ ['פאדלט בנושא ייצוג עצמי','מתי״א רן','https://padlet.com/menacingrecordinginc/asd-p8abmwgj2pyhtzrc'],
+ ['הקול שלי: אפליקציה לפיתוח ייצוג עצמי','ללמוד לדבר, לבחור ולפעול למען עצמי. סיגל וינטור, רכזת מיניות ואיכות חיים במתי״א רן','https://qol-speak-up.lovable.app/#activities']
 ];
 
 const $=s=>document.querySelector(s);
@@ -706,7 +713,7 @@ const openGuide=id=>{
   $('#gPrev').disabled=!p;$('#gNext').disabled=!n;
   if(p)$('#gPrev').innerHTML=`<small>המדריך הקודם</small>${p.t}`;
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
-  $('#gOrigT').textContent=GU[gi].id==='concerns'?'לצפייה במדריך המקורי':'לצפייה בעלון המקורי';
+  {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
@@ -719,14 +726,14 @@ $('#subtabs').addEventListener('click',e=>{const b=e.target.closest('button');if
   document.querySelectorAll('#g-concerns .pane').forEach(p=>p.hidden=!p.classList.contains(b.dataset.p))});
 // עלון מקורי
 const lb=$('#lb');
-$('#gOrig').onclick=()=>{const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');
+$('#gImgs').onclick=e=>{if(e.target.tagName!=='IMG')return;const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');
   $('#lbs').classList.remove('zoom');$('#lbZoom').textContent='הגדלה';
   $('#lbs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}, עמוד ${k+1}" loading="lazy">`).join('');
-  $('#lbs').scrollTop=0;lb.classList.add('open')};
+  $('#lbs').scrollTop=0;lb.classList.add('open');const k=[...$('#gImgs').children].indexOf(e.target);if(k>0)setTimeout(()=>$('#lbs').children[k].scrollIntoView(),50)};
 $('#lbX').onclick=()=>lb.classList.remove('open');
 $('#lbZoom').onclick=()=>{const z=$('#lbs').classList.toggle('zoom');$('#lbZoom').textContent=z?'התאמה למסך':'הגדלה'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
-$('#reads').innerHTML=READS.map(r=>`<li><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div></li>`).join('');
+$('#reads').innerHTML=READS.map(r=>`<li><a class="rl" href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><em>לקריאה ←</em></a></li>`).join('');
 renderColl();
 }
 </script>
