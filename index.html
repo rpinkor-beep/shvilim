@@ -378,8 +378,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pC .cc .a{--hc:#F3EAD6}
 .save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 6px;border:0;border-radius:18px;min-height:56px;font-weight:800;font-size:17px;background:var(--ink);color:#FFF8EC;box-shadow:0 12px 24px -14px rgba(34,55,74,.7)}
 .toast2{min-height:22px;text-align:center;font-weight:700;color:var(--ink);margin:6px 0 0}
+.gi{background:var(--card);border-radius:24px;padding:20px;margin:4px 0 14px;box-shadow:0 8px 20px -14px rgba(70,50,25,.4)}
+.gi h1{font-size:clamp(30px,8vw,40px);font-weight:900;line-height:1.1;margin:4px 0 12px}
+.gi .eb{font-size:15px;font-weight:800;color:#3F7A61}
+.gi p{font-size:18px;line-height:1.7;margin:0 0 10px;color:#33475A}
+.gi h2{font-size:20px;margin:14px 0 10px}
+.jump{display:grid;gap:8px}
+.jump button{display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:16px;min-height:56px;padding:10px 16px;font-weight:800;font-size:17px;text-align:start;color:var(--ink)}
+.jump button:nth-child(1){background:#ECE6EA}.jump button:nth-child(2){background:#E6EAF0}.jump button:nth-child(3){background:#F3EAD6}
+.jump svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-90deg)}
 .zh{margin:6px 0 12px;font-size:15px;color:var(--muted);text-align:center}
-.gimgs img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 10px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
+.gimgs img{scroll-margin-top:130px;display:block;width:100%;height:auto;border-radius:18px;margin:0 0 10px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
 .orig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:28px;border:1px solid rgba(185,138,62,.35);background:#FFF8EC;border-radius:18px;min-height:56px;font-weight:800}
 .orig svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
@@ -480,7 +489,7 @@ article.guide{display:none!important}
       <div class="note"><h3>מה כדאי להימנע מלומר?</h3><p>שאוטיזם הוא מחלה, משהו מסוכן, או משהו שצריך לתקן.</p></div>
     </article>
 
-    <article class="guide" id="g-concerns" data-img="guide-1.jpg,guide-2.jpg,guide-3.jpg,guide-4.jpg">
+    <article class="guide" id="g-concerns" data-img="guide-2.jpg,guide-3.jpg,guide-4.jpg">
       <span class="eb">חששות, דילמות ומה יכול לעזור</span>
       <h1>לספר לילד על האוטיזם</h1>
       <p class="lead">אוטיזם הוא דרך שונה שבה המוח תופס וחווה את העולם. יש בו חוזקות ויש בו גם קשיים שדורשים תמיכה. הוא חלק מהזהות של הילד, אבל לא כולה.</p>
@@ -515,7 +524,8 @@ article.guide{display:none!important}
       </div>
     </article>
 
-    <p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה · <button class="txtb" id="gTxt" aria-pressed="false">קריאה כטקסט נגיש</button></p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
+    <div id="gIntro"></div>
+<p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה · <button class="txtb" id="gTxt" aria-pressed="false">קריאה כטקסט נגיש</button></p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
     <div class="gnav"><button class="prev press" id="gPrev"></button><button class="press" id="gNext"></button></div>
     <p class="gfoot">צוות אוטיזם · מתי״א יבנה. הפנייה בלשון זכר לשם הנוחות והתוכן מיועד לבנות ולבנים כאחד.</p>
   </div>
@@ -624,7 +634,7 @@ article.guide{display:none!important}
 <script>
 {
 const O=[
-{id:'compass',name:'המצפן',title:'הצפון הפנימי',a:[240,915],
+{id:'compass',name:'המצפן',title:'לאן הלב מכוון',a:[240,915],
  shape:'<ellipse class="shape" cx="242" cy="912" rx="128" ry="108"/>',
  r:'אולי בחרת במצפן כי מאז האבחנה כולם יודעים מה נכון {לילד שלך|לילדה שלך}: אנשי המקצוע, המשפחה, הקבוצות ברשת. יכול להיות שבתוך כל הרעש הזה, את מבקשת לשמוע שוב את הקול השקט שלך.',
  p:'את לא חייבת לדעת את כל הדרך. מספיק שתדעי מה את לא מוכנה לאבד בה.',
@@ -802,11 +812,16 @@ const openGuide=id=>{
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
   $('#gSave2').querySelector('span').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gToast').textContent='';
   document.querySelectorAll('.guide').forEach(a=>a.classList.toggle('cur',a.id==='g-'+GU[gi].id));$('#gH1').textContent=GU[gi].t;
+  $('#gIntro').innerHTML=GU[gi].id==='concerns'?`<div class="gi"><span class="eb">מדריך להורים</span><h1>לספר לילד על האוטיזם: חששות, דילמות ומה יכול לעזור</h1>
+<p>אוטיזם הוא דרך שונה שבה המוח תופס וחווה את העולם. יש בו חוזקות ויש בו גם קשיים שדורשים תמיכה. הוא חלק מהזהות של הילד, אבל לא כולה.</p>
+<p>ההחלטה לספר לילד היא קודם כול שלכם והצוות החינוכי שותף לדרך. זה טבעי שהיא מעוררת התלבטויות וחששות. בעמודים הבאים תמצאו את החששות הנפוצים שלכם ושל ילדכם ואת הדילמות בעבודה עם הצוות. לצד כל אחד תמצאו רעיונות מעשיים.</p>
+<h2>לאן תרצו להגיע?</h2><div class="jump"><button data-j="0">חששות נפוצים של ההורים<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="1">עבודה משותפת עם הצוות החינוכי<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="2">מה עשוי להרגיש הילד<svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>`:'';
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
 $('#gBack').onclick=()=>go('info');
+$('#gIntro').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;buzz();const im=$('#gImgs').children[+b.dataset.j];if(im)im.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
 $('#gTxt').onclick=()=>{const on=$('#guide').classList.toggle('txt');$('#gTxt').setAttribute('aria-pressed',on);$('#gTxt').textContent=on?'חזרה לעלון המעוצב':'קריאה כטקסט נגיש';buzz()};
 $('#gSave2').onclick=saveG;
 $('#gPrev').onclick=()=>openGuide(GU[gi-1].id);
