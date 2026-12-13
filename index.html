@@ -295,7 +295,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gcard>*{position:relative;z-index:1}
 .g1{background:var(--sage)}.g2{background:var(--teal)}.g3{background:var(--blush)}.g4{background:#EDE3F1}
 .gnum{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.7);display:grid;place-items:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:24px}
-.gcard small{display:block;font-size:14px;font-weight:800;color:#3E4E5C}
+.gcard small{display:block;font-size:15px;font-weight:700;color:#3E4E5C;margin-top:4px}
 .gcard b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:24px;line-height:1.2}
 .gcard span.d{display:block;font-size:16px;color:#3E4E5C;margin-top:2px}
 .arr{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
@@ -802,7 +802,7 @@ setSex(sex);
 const GU=[
  {id:'why',t:'למה לספר לילדכם?',s:'גילוי עצמי: חשיבות ומטרות',c:'g1',f:'leaf1.jpg',n:'למה לספר לילדכם - מתיא יבנה.jpg'},
  {id:'process',t:'תהליך הגילוי',s:'מי שותף ואיך זה קורה',c:'g2',f:'leaf2.jpg',n:'תהליך הגילוי - מתיא יבנה.jpg'},
- {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'ההורים, הצוות והילד',c:'g4',f:'guide.pdf',n:'לספר לילד על האוטיזם - מדריך להורים.pdf'},
+ {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'מענה לחששות שלכם ושל ילדכם ולדילמות מול הצוות',c:'g4',f:'guide.pdf',n:'לספר לילד על האוטיזם - מדריך להורים.pdf'},
  {id:'how',t:'איך מספרים לילדכם?',s:'עקרונות לשיח המוגן',c:'g3',f:'leaf3.jpg',n:'איך מספרים לילדכם - מתיא יבנה.jpg'}];
 const saveG=async()=>{const g=GU[gi];const t=$('#gToast');t.textContent='';
   try{const r=await fetch(g.f);const bl=await r.blob();const file=new File([bl],g.n,{type:bl.type||(g.f.endsWith('.pdf')?'application/pdf':'image/jpeg')});
@@ -811,7 +811,7 @@ const saveG=async()=>{const g=GU[gi];const t=$('#gToast');t.textContent='';
   }catch(e){if(e&&e.name==='AbortError')return;const a=document.createElement('a');a.href=g.f;a.download=g.n;a.target='_blank';document.body.appendChild(a);a.click();a.remove();}};
 const LINK={compass:'why',door:'how',lantern:'how',bridge:'process',thread:'concerns',seed:'process',mirror:'concerns',window:'concerns',flowers:'how',sunset:'concerns'};
 const ARR='<span class="arr"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>';
-$('#glist').innerHTML=GU.map((g,i)=>`<button class="gcard ${g.c} press" data-g="${g.id}"><span class="gnum">${i+1}</span><span><small>${g.s}</small><b>${g.t}</b></span>${ARR}</button>`).join('');
+$('#glist').innerHTML=GU.map((g,i)=>`<button class="gcard ${g.c} press" data-g="${g.id}"><span class="gnum">${i+1}</span><span><b>${g.t}</b><small>${g.s}</small></span>${ARR}</button>`).join('');
 $('#gstrip').innerHTML=GU.map((g,i)=>`<button class="gsc ${g.c} press" data-g="${g.id}"><small>מדריך ${i+1}</small><b>${g.t}</b><span>${g.s}</span></button>`).join('');
 let gi=0;
 const openGuide=(id,push=true)=>{
