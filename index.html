@@ -31,6 +31,7 @@ h1,h2,h3{font-family:"Frank Ruhl Libre",serif;margin:0;color:var(--ink)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 .press{transition:transform .18s ease-out}.press:active{transform:scale(.96)}
 .seg{display:flex;border-radius:14px;padding:4px}
@@ -99,7 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .slogo{right:6vw}
 }
 </style>
-<section id="splash">
+<section id="splash" aria-label="מסך פתיחה">
   <div class="sbg" aria-hidden="true"></div>
   <div class="sgrad" aria-hidden="true"></div>
   <div class="slogo"><img src="logo.png" alt="מתי״א יבנה על״י: לראות. להקשיב. להאמין" width="240" height="208"></div>
@@ -162,18 +163,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .dtabs{display:none;gap:4px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:999px;padding:4px}
 .dtabs button{border:0;background:none;border-radius:999px;padding:8px 18px;min-height:42px;font-weight:700;color:var(--muted)}
-.dtabs button[aria-selected=true]{background:var(--ink);color:#FFF8EC}
+.dtabs button[aria-current=page]{background:var(--ink);color:#FFF8EC}
 @media(min-width:760px){.dtabs{display:flex}}
 </style>
 <header class="top" id="top" hidden><div class="wrap">
-  <button class="brand" id="home" aria-label="למסך הפתיחה">
-    <img src="logo.png" alt="מתי״א יבנה על״י" width="240" height="208">
+  <button class="brand" id="home">
+    <img src="logo.png" alt="" width="240" height="208">
     <span class="div" aria-hidden="true"></span>
-    <span><b>שבילים של אמהות</b><small>מסע קטן של התבוננות</small></span>
+    <span><b>שבילים של אמהות</b><small>מסע קטן של התבוננות</small><span class="sr">, חזרה למסך הפתיחה</span></span>
   </button>
-  <nav class="dtabs" role="tablist" aria-label="ניווט">
-    <button role="tab" data-go="garden" aria-selected="true">התמונה</button>
-    <button role="tab" data-go="info" aria-selected="false">מידע להורים</button>
+  <nav class="dtabs" aria-label="ניווט ראשי">
+    <button data-go="garden" aria-current="page">התמונה</button>
+    <button data-go="info">מידע להורים</button>
   </nav>
 </div></header>
 
@@ -224,13 +225,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini .seg button[aria-pressed=true]{background:var(--ink);color:#FFF8EC}
 .gstrip{padding:16px 0 14px}
 .ph2{display:flex;justify-content:space-between;align-items:center;padding:0 18px;margin-bottom:10px}
-.ph2 h3{font-size:22px}
-.all{border:0;background:none;font-weight:800;color:var(--gold);min-height:40px}
+.ph2 h2{font-size:22px}
+.all{border:0;background:none;font-weight:800;color:#7A561C;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .gs{display:flex;gap:10px;overflow-x:auto;padding:2px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gs::-webkit-scrollbar{display:none}
 @media(min-width:960px){.gs{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}}
 .gsc{flex:0 0 72%;scroll-snap-align:start;border:0;border-radius:22px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:118px;color:var(--ink)}
-.gsc small{font-weight:800;font-size:13px;opacity:.65}
+.gsc small{font-weight:800;font-size:13px;color:#3E4E5C}
 .gsc b{font-family:"Frank Ruhl Libre",serif;font-size:21px;line-height:1.2}
 .gsc span{font-size:15px;color:#3E4E5C}
 .howS{display:none}
@@ -240,6 +241,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main>
 <section id="garden" hidden>
+  <h1 class="sr">מה משך את עינך?</h1>
   <div class="wrap gl">
     <div class="art" id="art">
       <div class="float" id="float" aria-hidden="true"><i></i>בחרי את מה שמדבר אלייך</div>
@@ -251,7 +253,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </div>
     <div class="side">
       <div class="panel howS"><b>מה משך את עינך?</b><p>הביטי בתמונה, ולחצי על העיגול המאיר שעל מה שקרא לך. אין בחירה נכונה.</p></div>
-      <div class="panel gstrip"><div class="ph2"><h3>מידע להורים</h3><button class="all" data-go="info">לכל המדריכים</button></div><div class="gs" id="gstrip"></div></div>
+      <div class="panel gstrip"><div class="ph2"><h2>מידע להורים</h2><button class="all" data-go="info">לכל המדריכים</button></div><div class="gs" id="gstrip"></div></div>
       <div class="panel mini"><span>אני אמא של</span><div class="seg sexSel" role="group" aria-label="מגדר הילד"><button data-v="m" aria-pressed="true">בן</button><button data-v="f" aria-pressed="false">בת</button></div></div>
     </div>
   </div>
@@ -285,7 +287,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #info{padding:26px 0 30px}
 #info h1,.gv h1{font-size:clamp(36px,9vw,54px);font-weight:900;line-height:1.05;margin:14px 0 10px}
 .iLead{max-width:58ch;color:var(--muted);font-size:18px;margin:0 0 22px}
-.disc{display:flex;gap:12px;align-items:flex-start;background:rgba(255,248,232,.9);border:1px solid rgba(185,138,62,.25);border-radius:20px;padding:14px 16px;color:#3E4E5C;font-size:17px;line-height:1.6}
+.disc{margin:18px 0 0;display:flex;gap:12px;align-items:center;background:rgba(255,248,232,.9);border:1px solid rgba(185,138,62,.25);border-radius:20px;padding:14px 16px;color:#3E4E5C;font-size:17px;line-height:1.6}
 .disc svg{flex:none;margin-top:3px}
 .glist{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:28px}
 @media(min-width:760px){.glist{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -294,7 +296,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gcard>*{position:relative;z-index:1}
 .g1{background:var(--sage)}.g2{background:var(--teal)}.g3{background:var(--blush)}.g4{background:#EDE3F1}
 .gnum{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.7);display:grid;place-items:center;font-family:"Frank Ruhl Libre",serif;font-weight:900;font-size:24px}
-.gcard small{display:block;font-size:14px;font-weight:800;opacity:.65}
+.gcard small{display:block;font-size:14px;font-weight:800;color:#3E4E5C}
 .gcard b{display:block;font-family:"Frank Ruhl Libre",serif;font-size:24px;line-height:1.2}
 .gcard span.d{display:block;font-size:16px;color:#3E4E5C;margin-top:2px}
 .arr{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
@@ -307,16 +309,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .reads b{display:block}
 .rl{display:block;text-decoration:none;color:var(--ink);padding:2px 0}
 .rl span{display:block}
-.rl em{display:inline-block;margin-top:4px;font-style:normal;font-weight:800;font-size:15px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.rl em{display:inline-block;margin-top:4px;font-style:normal;font-weight:800;font-size:15px;color:#7A561C;text-decoration:underline;text-underline-offset:4px}
 .reads span{color:var(--muted);font-size:15px}
 </style>
 <section id="info" hidden>
   <div class="wrap">
     <span class="eyebrow"><i></i>צוות אוטיזם · מתי״א יבנה</span>
     <h1>מידע להורים</h1>
-    <p class="iLead disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>המידע כאן הוא מפה כללית, לא המסלול שלכם. כל ילד וכל משפחה הם עולם בפני עצמם, ולכן הוא אינו תחליף להתייעצות עם איש מקצוע שמכיר אתכם.</span></p>
+
     <div class="glist" id="glist"></div>
     <div class="reads"><h2>לקריאה נוספת</h2><ul id="reads"></ul></div>
+    <p class="disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A6424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg><span>זו מפה כללית, ואת המסלול שלכם כדאי לסמן יחד עם איש מקצוע שמכיר אתכם.</span></p>
   </div>
 </section>
 
@@ -360,9 +363,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .age p{font-size:18px;line-height:1.6}
 .age blockquote{margin:12px 0 0;border-radius:18px;padding:14px 16px;font-family:"Frank Ruhl Libre",serif;font-size:19px;line-height:1.55}
 .a1 .tag,.a1 blockquote{background:#FBEFC8}.a2 .tag,.a2 blockquote{background:#DDEAF6}.a3 .tag,.a3 blockquote{background:#E9E1F3}
-.subtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:5px;margin:4px 0 18px}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:18px;padding:5px;margin:4px 0 18px}
 .subtabs::-webkit-scrollbar{display:none}
-.subtabs button{flex:1 0 auto;border:0;background:none;border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;font-size:16px;color:var(--muted);white-space:nowrap}
+.subtabs button{flex:1 1 auto;border:0;background:none;border-radius:14px;padding:8px 14px;min-height:46px;font-weight:800;font-size:16px;color:var(--muted);white-space:nowrap}
 .subtabs button[aria-selected=true]{background:var(--ink);color:#FFF8EC}
 .pane h2{margin-top:6px}
 .cc{background:var(--card);border-radius:24px;overflow:hidden;margin-bottom:14px;box-shadow:0 8px 20px -14px rgba(70,50,25,.4)}
@@ -386,10 +389,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gnav button.prev{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .gnav button[disabled]{visibility:hidden}
 article.guide{display:none!important}
+#guide.txt article.guide.cur{display:block!important}
+#guide.txt .gimgs{display:none}
+.txtb{border:0;background:none;padding:6px 4px;min-height:40px;font:inherit;font-weight:800;color:#7A561C;text-decoration:underline;text-underline-offset:4px}
 .gfoot{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 </style>
 <section id="guide" hidden>
   <div class="wrap gv">
+    <h1 class="sr" id="gH1"></h1>
     <div class="gbar">
       <button class="gback press" id="gBack"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>כל המדריכים</button>
       <span class="gpos" id="gPos"></span>
@@ -509,7 +516,7 @@ article.guide{display:none!important}
     </article>
 
     <button class="save press" id="gSave"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span id="gSaveT">שמירת העלון בטלפון</span></button>
-<p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה</p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
+<p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה · <button class="txtb" id="gTxt" aria-pressed="false">קריאה כטקסט נגיש</button></p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
     <div class="gnav"><button class="prev press" id="gPrev"></button><button class="press" id="gNext"></button></div>
     <p class="gfoot">צוות אוטיזם · מתי״א יבנה. הפנייה בלשון זכר לשם הנוחות, והתוכן מיועד לבנות ולבנים כאחד.</p>
   </div>
@@ -558,7 +565,7 @@ article.guide{display:none!important}
 .sPow{margin:0;font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(24px,4.4vw,29px);line-height:1.4}
 .ask{display:flex;gap:12px;align-items:flex-start;background:var(--sage);border-radius:20px;padding:16px 18px}
 .ask .ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.6)}
-.ask small{display:block;font-size:13px;font-weight:800;opacity:.6}
+.ask small{display:block;font-size:13px;font-weight:800;color:#3E5B4A}
 .sQ{margin:0;font-size:18px;line-height:1.55;font-weight:600}
 .sActs{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:20px}
 .btn{border:0;border-radius:18px;padding:12px 16px;min-height:56px;font-weight:800;font-size:17px;background:var(--ink);color:#FFF8EC;box-shadow:0 12px 24px -12px rgba(34,55,74,.6)}
@@ -592,24 +599,27 @@ article.guide{display:none!important}
 .fcard img{width:118px;height:auto}
 .fcard q{font-family:"Frank Ruhl Libre",serif;font-size:21px;line-height:1.55;quotes:none}
 .sig{font-size:15px;color:var(--muted)}
+.foot.slim q{display:none}
+.foot.slim .fcard{padding:22px 20px;gap:10px}
+.foot.slim .fcard img{width:96px}
 .sig b{display:block;color:var(--ink);font-size:17px}
 </style>
 <footer class="foot" id="foot" hidden><div class="wrap"><div class="fcard">
   <img src="logo.png" alt="מתי״א יבנה על״י: לראות. להקשיב. להאמין" width="240" height="208">
   <q>הלוואי שתצאי מכאן עם משפט אחד שמחזק אותך ושאלה אחת שתלווה אותך הביתה. לראות, להקשיב ולהאמין: בילדים שלנו, וגם בעצמנו.</q>
-  <div class="sig"><b>רותם פינקו</b>מומחית תחום אוטיזם ורכזת טכנופדגוגיה, מתי״א יבנה</div>
+  <div class="sig"><b>רותם פינקו</b>מומחית תחום אוטיזם ורכזת טכנופדגוגיה, מתי״א&nbsp;יבנה</div>
 </div></div></footer>
 
 <!-- ניווט תחתון -->
 <style>
 .bnav{position:fixed;z-index:50;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(34,55,74,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:6px;box-shadow:0 18px 34px -12px rgba(20,30,40,.55);animation:rise .6s ease-out both}
 .bnav button{white-space:nowrap;border:0;background:none;color:rgba(255,248,236,.72);border-radius:18px;min-width:118px;min-height:52px;padding:6px 16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:15px;transition:background .25s ease-out,color .25s ease-out}
-.bnav button[aria-selected=true]{background:#FFF8EC;color:var(--ink)}
+.bnav button[aria-current=page]{background:#FFF8EC;color:var(--ink)}
 @media(min-width:760px){.bnav{display:none}}
 </style>
-<nav class="bnav" id="bnav" role="tablist" aria-label="ניווט" hidden>
-  <button role="tab" class="press" data-go="garden" aria-selected="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>התמונה</button>
-  <button role="tab" class="press" data-go="info" aria-selected="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>מידע להורים</button>
+<nav class="bnav" id="bnav" aria-label="ניווט ראשי" hidden>
+  <button class="press" data-go="garden" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12C12 7 8 4 4 4c0 5 3 8 8 8z"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg>התמונה</button>
+  <button class="press" data-go="info"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>מידע להורים</button>
 </nav>
 
 <script>
@@ -705,13 +715,15 @@ const show=id=>{
   const inApp=id!=='splash';
   $('#top').hidden=!inApp;$('#bnav').hidden=!inApp;$('#foot').hidden=!inApp;
   const tab=id==='guide'?'info':id;
-  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-selected',b.dataset.go===tab));
+  document.querySelectorAll('nav [data-go]').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#foot').classList.toggle('slim',id!=='garden');
+  ['sheet','pk','lb'].forEach(x=>{const el=$('#'+x);if(el&&!el.classList.contains('open'))el.inert=true});
   window.scrollTo(0,0);
 };
 const go=id=>{if(id===view&&id!=='guide')return;buzz();vt(()=>show(id));if(id==='garden')peek()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('#enter').onclick=()=>{buzz();$('#pk').classList.add('open');setTimeout(()=>$('#pk button').focus(),80)};
-$('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(b){setSex(b.dataset.sx);$('#pk').classList.remove('open');go('garden');return}if(e.target.id==='pk'||e.target.id==='pkX')$('#pk').classList.remove('open')});
+$('#enter').onclick=()=>{buzz();$('#pk').inert=false;$('#pk').classList.add('open');setTimeout(()=>$('#pk button').focus(),80)};
+$('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(b){setSex(b.dataset.sx);$('#pk').classList.remove('open');$('#pk').inert=true;go('garden');return}if(e.target.id==='pk'||e.target.id==='pkX'){$('#pk').classList.remove('open');$('#pk').inert=true;$('#enter').focus()}});
 $('#home').onclick=()=>go('splash');
 
 let peeked=false;
@@ -736,11 +748,11 @@ const openSheet=id=>{
   const o=byId[id];cur=id;buzz();
   if(!chosen.includes(id))chosen.push(id);
   renderColl();
-  $('#back').classList.add('open');$('#sheet').classList.add('open');$('#sheet').scrollTop=0;
+  $('#back').classList.add('open');$('#sheet').inert=false;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;
   requestAnimationFrame(()=>fill(o));
   setTimeout(()=>$('#sheet').focus(),60);
 };
-const closeSheet=()=>{$('#back').classList.remove('open');$('#sheet').classList.remove('open');if(cur){const g=$('#h-'+cur);g&&g.focus({preventScroll:true})}};
+const closeSheet=()=>{$('#back').classList.remove('open');$('#sheet').classList.remove('open');$('#sheet').inert=true;if(cur){const g=$('#h-'+cur);g&&g.focus({preventScroll:true})}};
 const ripple=(e,g)=>{
   if(RM)return;const art=$('#art').getBoundingClientRect();let x,y;
   if(e&&e.clientX){x=e.clientX-art.left;y=e.clientY-art.top}else{const o=byId[g.dataset.id];x=o.a[0]/1024*art.width;y=o.a[1]/1536*art.height}
@@ -790,11 +802,13 @@ const openGuide=id=>{
   if(p)$('#gPrev').innerHTML=`<small>המדריך הקודם</small>${p.t}`;
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
   $('#gSaveT').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gSave2').querySelector('span').textContent=$('#gSaveT').textContent;$('#gToast').textContent='';
+  document.querySelectorAll('.guide').forEach(a=>a.classList.toggle('cur',a.id==='g-'+GU[gi].id));$('#gH1').textContent=GU[gi].t;
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
 $('#gBack').onclick=()=>go('info');
+$('#gTxt').onclick=()=>{const on=$('#guide').classList.toggle('txt');$('#gTxt').setAttribute('aria-pressed',on);$('#gTxt').textContent=on?'חזרה לעלון המעוצב':'קריאה כטקסט נגיש';buzz()};
 $('#gSave').onclick=saveG;$('#gSave2').onclick=saveG;
 $('#gPrev').onclick=()=>openGuide(GU[gi-1].id);
 $('#gNext').onclick=()=>openGuide(GU[gi+1].id);
@@ -807,11 +821,12 @@ const lb=$('#lb');
 $('#gImgs').onclick=e=>{if(e.target.tagName!=='IMG')return;const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');
   $('#lbs').classList.remove('zoom');$('#lbZoom').textContent='הגדלה';
   $('#lbs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}, עמוד ${k+1}" loading="lazy">`).join('');
-  $('#lbs').scrollTop=0;lb.classList.add('open');const k=[...$('#gImgs').children].indexOf(e.target);if(k>0)setTimeout(()=>$('#lbs').children[k].scrollIntoView(),50)};
-$('#lbX').onclick=()=>lb.classList.remove('open');
+  $('#lbs').scrollTop=0;lb.inert=false;lb.classList.add('open');setTimeout(()=>$('#lbX').focus(),60);const k=[...$('#gImgs').children].indexOf(e.target);if(k>0)setTimeout(()=>$('#lbs').children[k].scrollIntoView(),50)};
+$('#lbX').onclick=()=>{lb.classList.remove('open');lb.inert=true};
 $('#lbZoom').onclick=()=>{const z=$('#lbs').classList.toggle('zoom');$('#lbZoom').textContent=z?'התאמה למסך':'הגדלה'};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('open')){lb.classList.remove('open');lb.inert=true}if($('#pk').classList.contains('open')){$('#pk').classList.remove('open');$('#pk').inert=true}});
 $('#reads').innerHTML=READS.map(r=>`<li><a class="rl" href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><em>לקריאה ←</em></a></li>`).join('');
+['sheet','pk','lb'].forEach(x=>$('#'+x).inert=true);
 renderColl();
 }
 </script>
