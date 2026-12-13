@@ -377,10 +377,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cc li{font-size:18px;line-height:1.6;margin-bottom:4px}
 .pP .cc .q{background:#ECE6EA}.pT .cc .q{background:#E6EAF0}.pC .cc .q{background:#EFE6E9}
 .pC .cc .a{--hc:#F3EAD6}
-.save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:4px 0 6px;border:0;border-radius:18px;min-height:56px;font-weight:800;font-size:17px;background:var(--ink);color:#FFF8EC;box-shadow:0 12px 24px -14px rgba(34,55,74,.7)}
+.save{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:2px 0 6px;border:0;border-radius:18px;min-height:56px;font-weight:800;font-size:17px;background:var(--ink);color:#FFF8EC;box-shadow:0 12px 24px -14px rgba(34,55,74,.7)}
 .toast2{min-height:22px;text-align:center;font-weight:700;color:var(--ink);margin:6px 0 0}
 .zh{margin:6px 0 12px;font-size:15px;color:var(--muted);text-align:center}
-.gimgs img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 14px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
+.gimgs img{display:block;width:100%;height:auto;border-radius:18px;margin:0 0 10px;background:#fff;box-shadow:0 14px 30px -18px rgba(70,50,25,.5);cursor:zoom-in}
 .orig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:28px;border:1px solid rgba(185,138,62,.35);background:#FFF8EC;border-radius:18px;min-height:56px;font-weight:800}
 .orig svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .gnav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
@@ -389,6 +389,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gnav button.prev{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .gnav button[disabled]{visibility:hidden}
 article.guide{display:none!important}
+.gfoot{display:none}#guide.txt .gfoot{display:block}
 #guide.txt article.guide.cur{display:block!important}
 #guide.txt .gimgs{display:none}
 .txtb{border:0;background:none;padding:6px 4px;min-height:40px;font:inherit;font-weight:800;color:#7A561C;text-decoration:underline;text-underline-offset:4px}
@@ -515,8 +516,7 @@ article.guide{display:none!important}
       </div>
     </article>
 
-    <button class="save press" id="gSave"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span id="gSaveT">שמירת העלון בטלפון</span></button>
-<p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה · <button class="txtb" id="gTxt" aria-pressed="false">קריאה כטקסט נגיש</button></p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
+    <p class="zh">אפשר להגדיל באצבעות או ללחוץ לתצוגה מלאה · <button class="txtb" id="gTxt" aria-pressed="false">קריאה כטקסט נגיש</button></p><div class="gimgs" id="gImgs"></div><button class="save press" id="gSave2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span>שמירת העלון בטלפון</span></button><p class="toast2" id="gToast" aria-live="polite"></p>
     <div class="gnav"><button class="prev press" id="gPrev"></button><button class="press" id="gNext"></button></div>
     <p class="gfoot">צוות אוטיזם · מתי״א יבנה. הפנייה בלשון זכר לשם הנוחות, והתוכן מיועד לבנות ולבנים כאחד.</p>
   </div>
@@ -801,7 +801,7 @@ const openGuide=id=>{
   $('#gPrev').disabled=!p;$('#gNext').disabled=!n;
   if(p)$('#gPrev').innerHTML=`<small>המדריך הקודם</small>${p.t}`;
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
-  $('#gSaveT').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gSave2').querySelector('span').textContent=$('#gSaveT').textContent;$('#gToast').textContent='';
+  $('#gSave2').querySelector('span').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gToast').textContent='';
   document.querySelectorAll('.guide').forEach(a=>a.classList.toggle('cur',a.id==='g-'+GU[gi].id));$('#gH1').textContent=GU[gi].t;
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" ${k?'loading="lazy"':''}>`).join('');}
   if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
@@ -809,7 +809,7 @@ const openGuide=id=>{
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
 $('#gBack').onclick=()=>go('info');
 $('#gTxt').onclick=()=>{const on=$('#guide').classList.toggle('txt');$('#gTxt').setAttribute('aria-pressed',on);$('#gTxt').textContent=on?'חזרה לעלון המעוצב':'קריאה כטקסט נגיש';buzz()};
-$('#gSave').onclick=saveG;$('#gSave2').onclick=saveG;
+$('#gSave2').onclick=saveG;
 $('#gPrev').onclick=()=>openGuide(GU[gi-1].id);
 $('#gNext').onclick=()=>openGuide(GU[gi+1].id);
 $('#toInfoS').onclick=()=>go('info');
