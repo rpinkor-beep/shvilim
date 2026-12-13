@@ -330,6 +330,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .gback{border:0;background:var(--card);border-radius:999px;padding:8px 16px 8px 14px;min-height:44px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px -6px rgba(0,0,0,.2)}
 .gback svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .gpos{font-size:14px;font-weight:800;color:var(--muted)}
+.gend{display:flex;align-items:center;gap:10px}
+@media(max-width:480px){.gtop:not([hidden])+.gpos{display:none}}
+.gtop{border:0;border-radius:999px;min-height:44px;padding:6px 14px;font-weight:800;background:var(--ink);color:#FFF8EC;display:flex;align-items:center;gap:6px}
 .gv .eb{font-size:15px;font-weight:800;color:#4C8A70;margin-top:6px;display:block}
 .gv .lead{font-size:19px;line-height:1.7;margin:0 0 22px}
 .gv h2{font-size:26px;font-weight:900;margin:30px 0 14px}
@@ -410,7 +413,7 @@ article.guide{display:none!important}
     <h1 class="sr" id="gH1"></h1>
     <div class="gbar">
       <button class="gback press" id="gBack"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>כל המדריכים</button>
-      <span class="gpos" id="gPos"></span>
+      <span class="gend"><button class="gtop press" id="gTop" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>לנושאים</button><span class="gpos" id="gPos"></span></span>
     </div>
 
     <article class="guide" id="g-why" data-img="leaf1.jpg">
@@ -719,7 +722,7 @@ hot.insertAdjacentHTML('beforeend',O.map(o=>`<g class="hs" id="h-${o.id}" data-i
 if(!RM)$('#dust').innerHTML=Array.from({length:16},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(25+Math.random()*70).toFixed(1)}%;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:${(-Math.random()*10).toFixed(1)}s"></i>`).join('');
 
 // ניווט
-const show=id=>{
+const show=(id,push=true)=>{
   view=id;
   $('#splash').hidden=id!=='splash';
   ['garden','info','guide'].forEach(s=>$('#'+s).hidden=s!==id);
@@ -730,11 +733,17 @@ const show=id=>{
   $('#foot').classList.toggle('slim',id!=='garden');
   ['sheet','pk','lb'].forEach(x=>{const el=$('#'+x);if(el&&!el.classList.contains('open'))el.inert=true});
   window.scrollTo(0,0);
+  if(push)syncHash();
 };
-const go=id=>{if(id===view&&id!=='guide')return;buzz();vt(()=>show(id));if(id==='garden')peek()};
+const hashFor=()=>view==='garden'?'image':view==='info'?'info':view==='guide'?'guide-'+GU[gi].id:'';
+const syncHash=()=>{const h=hashFor();const want=h?'#'+h:'';if(location.hash!==want){try{history.pushState(null,'',want||location.pathname+location.search)}catch(e){}}};
+const go=(id,push=true)=>{if(id===view&&id!=='guide')return;buzz();vt(()=>show(id,push));if(id==='garden')peek()};
+const pushOv=()=>{try{history.pushState({ov:1},'',location.href)}catch(e){}};
+const popOv=fn=>{if(history.state&&history.state.ov){history.back()}else fn()};
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-$('#enter').onclick=()=>{buzz();$('#pk').inert=false;$('#pk').classList.add('open');setTimeout(()=>$('#pk button').focus(),80)};
-$('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(b){setSex(b.dataset.sx);$('#pk').classList.remove('open');$('#pk').inert=true;go('garden');return}if(e.target.id==='pk'||e.target.id==='pkX'){$('#pk').classList.remove('open');$('#pk').inert=true;$('#enter').focus()}});
+$('#enter').onclick=()=>{buzz();pushOv();$('#pk').inert=false;$('#pk').classList.add('open');setTimeout(()=>$('#pk button').focus(),80)};
+$('#pk').addEventListener('click',e=>{const b=e.target.closest('[data-sx]');if(b){setSex(b.dataset.sx);$('#pk').classList.remove('open');$('#pk').inert=true;try{if(history.state&&history.state.ov)history.replaceState(null,'',location.href)}catch(e){}go('garden');return}if(e.target.id==='pk'||e.target.id==='pkX'){popOv(closePk)}});
+const closePk=()=>{$('#pk').classList.remove('open');$('#pk').inert=true;$('#enter').focus()};
 $('#home').onclick=()=>go('splash');
 
 let peeked=false;
@@ -759,11 +768,12 @@ const openSheet=id=>{
   const o=byId[id];cur=id;buzz();
   if(!chosen.includes(id))chosen.push(id);
   renderColl();
-  $('#back').classList.add('open');$('#sheet').inert=false;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;
+  if(!$('#sheet').classList.contains('open'))pushOv();$('#back').classList.add('open');$('#sheet').inert=false;$('#sheet').classList.add('open');$('#sheet').scrollTop=0;
   requestAnimationFrame(()=>fill(o));
   setTimeout(()=>$('#sheet').focus(),60);
 };
-const closeSheet=()=>{$('#back').classList.remove('open');$('#sheet').classList.remove('open');$('#sheet').inert=true;if(cur){const g=$('#h-'+cur);g&&g.focus({preventScroll:true})}};
+const closeSheet=()=>popOv(closeSheetUI);
+const closeSheetUI=()=>{$('#back').classList.remove('open');$('#sheet').classList.remove('open');$('#sheet').inert=true;if(cur){const g=$('#h-'+cur);g&&g.focus({preventScroll:true})}};
 const ripple=(e,g)=>{
   if(RM)return;const art=$('#art').getBoundingClientRect();let x,y;
   if(e&&e.clientX){x=e.clientX-art.left;y=e.clientY-art.top}else{const o=byId[g.dataset.id];x=o.a[0]/1024*art.width;y=o.a[1]/1536*art.height}
@@ -773,7 +783,7 @@ const pick=(g,e)=>{ripple(e,g);setTimeout(()=>openSheet(g.dataset.id),RM?0:170)}
 hot.addEventListener('click',e=>{const g=e.target.closest('.hs');if(g)pick(g,e)});
 hot.addEventListener('keydown',e=>{const g=e.target.closest('.hs');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g)}});
 $('#back').onclick=closeSheet;$('#sBack').onclick=closeSheet;$('#sX').onclick=closeSheet;
-$('#sInfo').onclick=()=>{closeSheet();openGuide(LINK[cur]||'why')};
+$('#sInfo').onclick=()=>{closeSheetUI();try{if(history.state&&history.state.ov)history.replaceState(null,'',location.href)}catch(e){}openGuide(LINK[cur]||'why')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('open'))closeSheet()});
 
 // גרירה לסגירה בטלפון
@@ -792,8 +802,8 @@ setSex(sex);
 const GU=[
  {id:'why',t:'למה לספר לילדכם?',s:'גילוי עצמי: חשיבות ומטרות',c:'g1',f:'leaf1.jpg',n:'למה לספר לילדכם - מתיא יבנה.jpg'},
  {id:'process',t:'תהליך הגילוי',s:'מי שותף ואיך זה קורה',c:'g2',f:'leaf2.jpg',n:'תהליך הגילוי - מתיא יבנה.jpg'},
- {id:'how',t:'איך מספרים לילדכם?',s:'עקרונות לשיח המוגן',c:'g3',f:'leaf3.jpg',n:'איך מספרים לילדכם - מתיא יבנה.jpg'},
- {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'ההורים, הצוות והילד',c:'g4',f:'guide.pdf',n:'לספר לילד על האוטיזם - מדריך להורים.pdf'}];
+ {id:'concerns',t:'חששות, דילמות ומה יכול לעזור',s:'ההורים, הצוות והילד',c:'g4',f:'guide.pdf',n:'לספר לילד על האוטיזם - מדריך להורים.pdf'},
+ {id:'how',t:'איך מספרים לילדכם?',s:'עקרונות לשיח המוגן',c:'g3',f:'leaf3.jpg',n:'איך מספרים לילדכם - מתיא יבנה.jpg'}];
 const saveG=async()=>{const g=GU[gi];const t=$('#gToast');t.textContent='';
   try{const r=await fetch(g.f);const bl=await r.blob();const file=new File([bl],g.n,{type:bl.type||(g.f.endsWith('.pdf')?'application/pdf':'image/jpeg')});
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:g.t});return}
@@ -804,7 +814,7 @@ const ARR='<span class="arr"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 
 $('#glist').innerHTML=GU.map((g,i)=>`<button class="gcard ${g.c} press" data-g="${g.id}"><span class="gnum">${i+1}</span><span><small>${g.s}</small><b>${g.t}</b></span>${ARR}</button>`).join('');
 $('#gstrip').innerHTML=GU.map((g,i)=>`<button class="gsc ${g.c} press" data-g="${g.id}"><small>מדריך ${i+1}</small><b>${g.t}</b><span>${g.s}</span></button>`).join('');
 let gi=0;
-const openGuide=id=>{
+const openGuide=(id,push=true)=>{
   gi=Math.max(0,GU.findIndex(g=>g.id===id));
   document.querySelectorAll('.guide').forEach(a=>a.hidden=a.id!=='g-'+GU[gi].id);
   $('#gPos').textContent=`מדריך ${gi+1} מתוך ${GU.length}`;
@@ -818,7 +828,8 @@ const openGuide=id=>{
 <p>ההחלטה לספר לילד היא שלכם. טבעי שהיא מעוררת התלבטויות וחששות.</p>
 <h2>בחרו נושא:</h2><div class="jump"><button data-j="0"><span><b>1</b>החששות שלכם כהורים</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="1"><span><b>2</b>העבודה עם הצוות החינוכי</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="2"><span><b>3</b>מה עשוי להרגיש הילד</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>`:'';
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" >`).join('');}
-  if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0))}else go('guide');
+  $('#gTop').hidden=GU[gi].id!=='concerns';
+  if(view==='guide'){buzz();vt(()=>window.scrollTo(0,0));if(push)syncHash()}else go('guide',push);
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){openGuide(b.dataset.g)}});
 $('#gBack').onclick=()=>go('info');
@@ -836,12 +847,24 @@ const lb=$('#lb');
 $('#gImgs').onclick=e=>{if(e.target.tagName!=='IMG')return;const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');
   $('#lbs').classList.remove('zoom');$('#lbZoom').textContent='הגדלה';
   $('#lbs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}, עמוד ${k+1}" loading="lazy">`).join('');
-  $('#lbs').scrollTop=0;lb.inert=false;lb.classList.add('open');setTimeout(()=>$('#lbX').focus(),60);const k=[...$('#gImgs').children].indexOf(e.target);if(k>0)setTimeout(()=>$('#lbs').children[k].scrollIntoView(),50)};
-$('#lbX').onclick=()=>{lb.classList.remove('open');lb.inert=true};
+  $('#lbs').scrollTop=0;pushOv();lb.inert=false;lb.classList.add('open');setTimeout(()=>$('#lbX').focus(),60);const k=[...$('#gImgs').children].indexOf(e.target);if(k>0)setTimeout(()=>$('#lbs').children[k].scrollIntoView(),50)};
+const closeLb=()=>{lb.classList.remove('open');lb.inert=true};
+$('#lbX').onclick=()=>popOv(closeLb);
 $('#lbZoom').onclick=()=>{const z=$('#lbs').classList.toggle('zoom');$('#lbZoom').textContent=z?'התאמה למסך':'הגדלה'};
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('open')){lb.classList.remove('open');lb.inert=true}if($('#pk').classList.contains('open')){$('#pk').classList.remove('open');$('#pk').inert=true}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('open'))popOv(closeLb);else if($('#pk').classList.contains('open'))popOv(closePk)});
+// חזרה אחורה בטלפון ובדפדפן
+const route=()=>{const h=location.hash.slice(1);
+  if(h.startsWith('guide-')&&GU.some(g=>g.id===h.slice(6))){openGuide(h.slice(6),false);return}
+  const v=h==='image'?'garden':h==='info'?'info':'splash';if(v!==view)go(v,false)};
+addEventListener('popstate',()=>{
+  if($('#sheet').classList.contains('open')){closeSheetUI();return}
+  if(lb.classList.contains('open')){closeLb();return}
+  if($('#pk').classList.contains('open')){closePk();return}
+  route()});
+$('#gTop').onclick=()=>{buzz();$('#gIntro').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};
 $('#reads').innerHTML=READS.map(r=>`<li><a class="rl" href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><em>לקריאה ←</em></a></li>`).join('');
 ['sheet','pk','lb'].forEach(x=>$('#'+x).inert=true);
+if(location.hash)route();
 renderColl();
 }
 </script>
