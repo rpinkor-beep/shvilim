@@ -318,7 +318,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="wrap">
     <span class="eyebrow"><i></i>צוות אוטיזם · מתי״א יבנה</span>
     <h1>מידע להורים</h1>
-    <p class="team"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F7A61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg><span><b>לא לבד בדרך.</b> את תהליך הגילוי כדאי לתכנן ולעבור בליווי איש מקצוע: מהצוות החינוכי, מטפל בקהילה או הדרכת הורים. אם עדיין אין לכם ליווי כזה, כדאי לבקש אותו לפני שמתחילים.</span></p>
+    <p class="team"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3F7A61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/></svg><span><b>לא לבד בדרך.</b> את תהליך הגילוי כדאי לעבור בליווי איש מקצוע, בבית הספר או בקהילה.</span></p>
 
     <div class="glist" id="glist"></div>
     <div class="reads"><h2>לקריאה נוספת</h2><ul id="reads"></ul></div>
@@ -828,7 +828,7 @@ const openGuide=(id,push=true)=>{
   if(n)$('#gNext').innerHTML=`<small>המדריך הבא</small>${n.t}`;
   $('#gSave2').querySelector('span').textContent=GU[gi].id==='concerns'?'שמירת המדריך בטלפון':'שמירת העלון בטלפון';$('#gToast').textContent='';
   document.querySelectorAll('.guide').forEach(a=>a.classList.toggle('cur',a.id==='g-'+GU[gi].id));$('#gH1').textContent=GU[gi].t;
-  $('#gIntro').innerHTML=GU[gi].id==='how'?`<p class="team"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3F7A61\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 20a7 7 0 0 1 14 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3\"/></svg><span><b>לפני השיחה:</b> היוועצו באיש מקצוע, גם אם הוא עדיין לא מכיר את ילדכם. הוא יעזור לכם לבחור עיתוי ומילים וילווה אתכם גם אחרי השיחה.</span></p>`:GU[gi].id==='concerns'?`<div class="gi"><span class="eb">מדריך להורים</span><h1>חששות, דילמות ומה יכול לעזור</h1>
+  $('#gIntro').innerHTML=GU[gi].id==='how'?`<p class="team"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3F7A61\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2 20a7 7 0 0 1 14 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3\"/></svg><span><b>לפני השיחה:</b> היוועצו באיש מקצוע שילווה אתכם בבחירת העיתוי והמילים וגם אחרי השיחה.</span></p>`:GU[gi].id==='concerns'?`<div class="gi"><span class="eb">מדריך להורים</span><h1>חששות, דילמות ומה יכול לעזור</h1>
 <p>ההחלטה לספר לילד היא שלכם. טבעי שהיא מעוררת התלבטויות וחששות.</p>
 <h2>בחרו נושא:</h2><div class="jump"><button data-j="0"><span><b>1</b>החששות שלכם כהורים</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="1"><span><b>2</b>העבודה עם הצוות החינוכי</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button data-j="2"><span><b>3</b>מה עשוי להרגיש הילד</span><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div>`:'';
   {const imgs=$('#g-'+GU[gi].id).dataset.img.split(',');$('#gImgs').innerHTML=imgs.map((f,k)=>`<img src="${f}" alt="${GU[gi].t}${imgs.length>1?`, עמוד ${k+1}`:''}" >`).join('');}
